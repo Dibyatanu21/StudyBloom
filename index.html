@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyBloom is a smart study planner with tasks, subjects, a focus timer and progress tracking.">
+  <meta name="theme-color" content="#8065d8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
   <title>StudyBloom | Smart Study Planner</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -30,28 +33,17 @@
         </div>
       </div>
 
-      <nav class="navigation">
+      <nav class="navigation" aria-label="Main menu">
         <p class="nav-heading">MENU</p>
 
-        <button class="nav-link active" data-view="dashboard">
-          <span>⌂</span> Dashboard
-        </button>
-
-        <button class="nav-link" data-view="tasks">
-          <span>✓</span> My Tasks
-        </button>
-
-        <button class="nav-link" data-view="subjects">
-          <span>▤</span> Subjects
-        </button>
-
-        <button class="nav-link" data-view="focus">
-          <span>◷</span> Focus Timer
-        </button>
-
-        <button class="nav-link" data-view="progress">
-          <span>▥</span> Progress
-        </button>
+        <button class="nav-link active" data-view="dashboard" aria-current="page"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="tasks"><span>✓</span> To-Do List</button>
+        <button class="nav-link" data-view="subjects"><span>▤</span> Subjects</button>
+        <button class="nav-link" data-view="focus"><span>◷</span> Focus Timer</button>
+        <button class="nav-link" data-view="progress"><span>▥</span> Progress</button>
+        <button class="nav-link" data-view="planner"><span>📅</span> Weekly Plan</button>
+        <button class="nav-link" data-view="exams"><span>🎯</span> Exam Prep</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -71,20 +63,18 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
-      <!-- TOP BAR -->
       <header class="topbar">
         <div>
           <p class="date-text" id="currentDate"></p>
-          <h1 id="pageTitle">Dashboard</h1>
+          <h1 id="pageTitle">Home</h1>
         </div>
 
         <div class="top-actions">
           <button class="icon-button" id="notificationBtn"
-            title="Enable notifications">🔔</button>
+            title="Enable deadline and timer reminders"
+            aria-label="Enable deadline and timer reminders">🔔</button>
 
-          <button class="primary-button" id="quickAddBtn">
-            + Add Task
-          </button>
+          <button class="primary-button" id="quickAddBtn">+ Add Task</button>
         </div>
       </header>
 
@@ -92,20 +82,28 @@
       <!-- DASHBOARD VIEW -->
       <section class="view active" id="dashboard">
 
+        <div class="guide-card" id="guideCard">
+          <div>
+            <h3>New here? Start in 3 easy steps</h3>
+            <ol>
+              <li>Open <b>Subjects</b> and add the things you study.</li>
+              <li>Press <b>+ Add Task</b>, write what you need to do, and pick a due date.</li>
+              <li>Open <b>Focus Timer</b>, study for 25 minutes, then rest for 5.</li>
+            </ol>
+          </div>
+          <button class="secondary-button" id="hideGuide">Got it, hide this</button>
+        </div>
+
         <div class="welcome-card">
           <div>
             <span class="welcome-label">YOUR STUDY SPACE</span>
             <h2>Welcome back! 🌷</h2>
             <p>Every focused minute brings you closer to your goals.</p>
-            <button class="welcome-button" data-go="tasks">
-              View my tasks →
-            </button>
+            <button class="welcome-button" data-go="tasks">View my tasks →</button>
           </div>
           <div class="welcome-art">📚</div>
         </div>
 
-
-        <!-- STATISTICS -->
         <div class="stats-grid">
 
           <div class="stat-card purple-card">
@@ -138,44 +136,39 @@
 
         </div>
 
-
-        <!-- DASHBOARD CONTENT -->
         <div class="content-grid">
 
           <div class="panel">
             <div class="panel-heading">
               <div>
                 <h3>Today's Tasks</h3>
-                <p>Your daily goals</p>
+                <p>Due today, plus anything overdue</p>
               </div>
-              <button class="text-button" data-go="tasks">
-                View all →
-              </button>
+              <button class="text-button" data-go="tasks">View all →</button>
             </div>
 
+            <p id="dayNotice" class="day-notice"></p>
+            <button class="secondary-button" id="rescheduleBtn" hidden>Move late tasks to days with free time</button>
             <div id="todayTasks" class="task-list"></div>
           </div>
-
 
           <div class="panel">
             <div class="panel-heading">
               <div>
                 <h3>Weekly Activity</h3>
-                <p>Your study consistency</p>
+                <p>Tasks completed per day</p>
               </div>
             </div>
 
-            <canvas id="weeklyChart" height="220"></canvas>
+            <canvas id="weeklyChart" height="220"
+              role="img" aria-label="Bar chart of tasks completed in the last 7 days"></canvas>
           </div>
 
         </div>
 
-
         <div class="quote-card">
           <span>💡 DAILY MOTIVATION</span>
-          <h3 id="motivationQuote">
-            Believe in your ability to grow.
-          </h3>
+          <h3 id="motivationQuote">Believe in your ability to grow.</h3>
         </div>
 
       </section>
@@ -190,27 +183,22 @@
             <p>Organize your work and stay productive.</p>
           </div>
 
-          <button class="primary-button" id="addTaskBtn">
-            + Add New Task
-          </button>
+          <button class="primary-button" id="addTaskBtn">+ Add New Task</button>
         </div>
 
-
         <div class="filter-panel">
+          <input type="search" id="taskSearch" placeholder="Search tasks or subjects..."
+            aria-label="Search tasks">
 
-          <input type="search" id="taskSearch"
-            placeholder="Search tasks or subjects...">
-
-          <select id="statusFilter">
+          <select id="statusFilter" aria-label="Filter by status">
             <option value="all">All tasks</option>
             <option value="pending">Pending</option>
             <option value="completed">Completed</option>
           </select>
 
-          <select id="subjectFilter">
+          <select id="subjectFilter" aria-label="Filter by subject">
             <option value="all">All subjects</option>
           </select>
-
         </div>
 
         <div class="panel">
@@ -231,16 +219,15 @@
         </div>
 
         <form id="subjectForm" class="subject-form">
-          <input type="text" id="subjectName"
-            placeholder="Enter subject name"
-            maxlength="40" required>
+          <input type="text" id="subjectName" placeholder="Enter subject name"
+            maxlength="40" required aria-label="Subject name">
 
-          <button class="primary-button" type="submit">
-            + Add Subject
-          </button>
+          <button class="primary-button" type="submit">+ Add Subject</button>
         </form>
 
         <div class="subject-grid" id="subjectGrid"></div>
+
+        <div id="subjectDetail"></div>
 
       </section>
 
@@ -260,14 +247,13 @@
           <div class="panel timer-panel">
 
             <div class="timer-tabs">
-              <button class="timer-tab active" id="focusMode">
-                Focus
-              </button>
-
-              <button class="timer-tab" id="breakMode">
-                Break
-              </button>
+              <button class="timer-tab active" id="focusMode">Study</button>
+              <button class="timer-tab" id="breakMode">Rest</button>
             </div>
+
+            <label class="timer-task">Studying for
+              <select id="timerTask"><option value="">No specific task</option></select>
+            </label>
 
             <div class="timer-circle">
               <div>
@@ -277,21 +263,16 @@
             </div>
 
             <div class="timer-controls">
-              <button class="primary-button" id="startTimer">
-                Start
-              </button>
-
-              <button class="secondary-button" id="resetTimer">
-                Reset
-              </button>
+              <button class="primary-button" id="startTimer">Start</button>
+              <button class="secondary-button" id="resetTimer">Reset</button>
             </div>
 
             <p class="timer-note">
-              Focus for 25 minutes, then take a 5-minute break.
+              Set your focus and break lengths in Settings.
+              The timer switches to Break automatically when a focus session ends.
             </p>
 
           </div>
-
 
           <div class="panel">
             <h3>Focus Checklist ✨</h3>
@@ -332,25 +313,126 @@
               </div>
             </div>
 
-            <p id="overallSummary" class="muted">
-              0 of 0 tasks completed.
-            </p>
+            <p id="overallSummary" class="muted">0 of 0 tasks completed.</p>
+            <p id="studyTime" class="muted"></p>
           </div>
-
 
           <div class="panel">
             <h3>Weekly Performance</h3>
-            <canvas id="progressChart" height="250"></canvas>
+            <canvas id="progressChart" height="250"
+              role="img" aria-label="Bar chart of tasks completed in the last 7 days"></canvas>
           </div>
 
         </div>
-
 
         <div class="panel breakdown-panel">
           <h3>Subject-wise Progress</h3>
           <div id="subjectBreakdown"></div>
         </div>
 
+        <div class="panel backup-panel">
+          <div>
+            <h3>Backup 💾</h3>
+            <p class="muted">Your data is stored in this browser only. Download a backup file to keep it safe or move it to another device.</p>
+          </div>
+          <div class="backup-actions">
+            <button class="secondary-button" id="exportBtn">Download backup</button>
+            <button class="secondary-button" id="importBtn">Restore backup</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+      </section>
+
+    <!-- WEEKLY PLANNER VIEW -->
+      <section class="view" id="planner">
+        <div class="section-intro">
+          <div>
+            <h2>Weekly Planner 📅</h2>
+            <p id="weekLabel"></p>
+            <p class="help-text">Plan study sessions for each day. Choose “Every week” to repeat a session.</p>
+          </div>
+          <div class="week-nav">
+            <button class="secondary-button" id="prevWeek" aria-label="Previous week">←</button>
+            <button class="secondary-button" id="thisWeek">This week</button>
+            <button class="secondary-button" id="nextWeek" aria-label="Next week">→</button>
+          </div>
+        </div>
+
+        <form id="planForm" class="panel plan-form">
+          <input type="text" id="planTitle" placeholder="Session title, e.g. Revise algebra" maxlength="60" required aria-label="Session title">
+          <select id="planSubject" aria-label="Session subject"></select>
+          <input type="date" id="planDate" required aria-label="Start date">
+          <input type="time" id="planTime" value="09:00" required aria-label="Start time">
+          <input type="number" id="planMinutes" value="60" min="5" max="600" required aria-label="Minutes">
+          <select id="planRepeat" aria-label="Repeat">
+            <option value="once">Once</option>
+            <option value="weekly">Every week</option>
+            <option value="weekdays">Every weekday</option>
+          </select>
+          <button class="primary-button" type="submit">+ Add Session</button>
+        </form>
+
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+
+      <!-- EXAM PREP VIEW -->
+      <section class="view" id="exams">
+        <div class="section-intro">
+          <div>
+            <h2>Exam Prep 🎯</h2>
+            <p>Countdowns, topic checklists and a revision plan.</p>
+          </div>
+        </div>
+
+        <form id="examForm" class="subject-form">
+          <input type="text" id="examName" placeholder="Exam name" maxlength="60" required aria-label="Exam name">
+          <select id="examSubject" aria-label="Exam subject"></select>
+          <input type="date" id="examDate" required aria-label="Exam date">
+          <button class="primary-button" type="submit">+ Add Exam</button>
+        </form>
+
+        <div class="exam-list" id="examList"></div>
+      </section>
+
+
+      <!-- SETTINGS VIEW -->
+      <section class="view" id="settings">
+        <div class="section-intro">
+          <div>
+            <h2>Settings ⚙</h2>
+            <p>Personalize StudyBloom and manage your data.</p>
+          </div>
+        </div>
+
+        <div class="panel settings-panel">
+          <label>Text size
+            <select id="textSize">
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+          <label>Study time per round (minutes)
+            <input type="number" id="focusMinutes" min="1" max="180">
+          </label>
+          <label>Rest time between rounds (minutes)
+            <input type="number" id="breakMinutes" min="1" max="60">
+          </label>
+          <label>Most minutes I want to study in one day
+            <input type="number" id="dailyLimit" min="30" max="1440">
+          </label>
+          <button type="button" class="secondary-button" id="showGuide" style="grid-column:1/-1">Show the “how to start” guide again</button>
+          <label class="check-row"><input type="checkbox" id="remindTasks"> Remind me about due and overdue tasks</label>
+          <label class="check-row"><input type="checkbox" id="remindExams"> Remind me about exams within 7 days</label>
+        </div>
+
+        <div class="panel privacy-panel">
+          <h3>Privacy 🔒</h3>
+          <p class="muted">StudyBloom has no account and no server. Everything you enter is stored only in this browser on this device, and nothing is sent anywhere. Use “Download backup” on the Progress page to keep a copy.</p>
+          <button class="danger-button" id="deleteAllBtn">Delete all my data</button>
+        </div>
       </section>
 
     </main>
@@ -361,7 +443,7 @@
   <!-- ADD / EDIT TASK MODAL -->
   <div class="modal-overlay" id="taskModal">
 
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
       <div class="modal-heading">
         <div>
@@ -369,30 +451,24 @@
           <p>Plan your next achievement.</p>
         </div>
 
-        <button class="close-button" id="closeModal">×</button>
+        <button class="close-button" id="closeModal" aria-label="Close">×</button>
       </div>
-
 
       <form id="taskForm">
 
         <input type="hidden" id="editTaskId">
 
         <label for="taskTitle">Task title</label>
-        <input type="text" id="taskTitle"
-          placeholder="e.g. Complete mathematics assignment"
+        <input type="text" id="taskTitle" placeholder="e.g. Complete mathematics assignment"
           maxlength="100" required>
-
 
         <label for="taskSubject">Subject</label>
         <select id="taskSubject" required></select>
 
-
         <label for="taskDate">Deadline</label>
         <input type="date" id="taskDate" required>
 
-
         <div class="form-row">
-
           <div>
             <label for="taskPriority">Priority</label>
             <select id="taskPriority">
@@ -403,28 +479,17 @@
           </div>
 
           <div>
-            <label for="taskDuration">Estimated minutes</label>
-            <input type="number" id="taskDuration"
-              min="5" max="600" value="30" required>
+            <label for="taskDuration">How many minutes will it take?</label>
+            <input type="number" id="taskDuration" min="5" max="600" value="30" required>
           </div>
-
         </div>
 
-
         <label for="taskNotes">Notes (optional)</label>
-        <textarea id="taskNotes"
-          rows="3"
-          maxlength="500"
-          placeholder="Add some details..."></textarea>
-
+        <textarea id="taskNotes" rows="3" maxlength="500" placeholder="Add some details..."></textarea>
 
         <div class="modal-actions">
-          <button type="button" class="secondary-button"
-            id="cancelModal">Cancel</button>
-
-          <button type="submit" class="primary-button">
-            Save Task
-          </button>
+          <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-button">Save Task</button>
         </div>
 
       </form>
@@ -433,10 +498,7 @@
 
   </div>
 
-
-  <!-- TOAST MESSAGE -->
   <div class="toast" id="toast" role="status"></div>
-
 
   <script src="script.js"></script>
 
