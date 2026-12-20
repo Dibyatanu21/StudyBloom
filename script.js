@@ -1,1459 +1,2163 @@
-/* =====================================
-   STUDYBLOOM - SMART STUDY PLANNER
-   ===================================== */
+// ==========================================
+// STUDYBLOOM - SMART STUDY PLANNER
+// ==========================================
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --purple: #8065d8;
-  --purple-dark: #674bc0;
-  --purple-light: #eee8ff;
-  --peach: #ffe4d9;
-  --mint: #d9f5e9;
-  --yellow: #fff1c9;
-  --pink: #ffe0ed;
-
-  --background: #f8f7fc;
-  --surface: #ffffff;
-  --text: #302d3d;
-  --muted: #7a7589;
-  --border: #eeeaf4;
-  --track: #eeeaf7;
-
-  --stat-text: #696276;
-  --stat-small: #7a7288;
-
-  --shadow: 0 8px 28px rgba(50, 35, 90, 0.06);
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--text);
-  transition: background 0.3s, color 0.3s;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid rgba(128, 101, 216, 0.35);
-  outline-offset: 2px;
-}
-
-.app {
-  display: flex;
-  min-height: 100vh;
-}
-
-
-/* =====================================
-   SIDEBAR
-   ===================================== */
-
-.sidebar {
-  width: 245px;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 28px 18px;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
-  padding-left: 5px;
-}
-
-.brand-icon { font-size: 34px; }
-
-.brand h2 {
-  font-size: 20px;
-  color: var(--purple);
-}
-
-.brand small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--background);
-  padding: 13px;
-  border-radius: 14px;
-  margin-bottom: 32px;
-}
-
-.avatar {
-  width: 39px;
-  height: 39px;
-  background: var(--purple-light);
-  color: var(--purple);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.profile b {
-  display: block;
-  font-size: 13px;
-}
-
-.profile small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.nav-heading {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-  margin: 0 0 12px 10px;
-}
-
-.navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.nav-link {
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  padding: 13px 14px;
-  text-align: left;
-  border-radius: 11px;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transition: 0.2s;
-}
-
-.nav-link span {
-  font-size: 19px;
-  width: 22px;
-  text-align: center;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  background: var(--purple-light);
-  color: var(--purple-dark);
-  font-weight: bold;
-}
-
-.sidebar-bottom { margin-top: auto; }
-
-.mini-quote {
-  background: var(--yellow);
-  padding: 16px;
-  border-radius: 14px;
-  margin-bottom: 15px;
-}
-
-.mini-quote span { font-size: 22px; }
-
-.mini-quote p {
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 7px;
-  color: #66573d;
-}
-
-
-/* =====================================
-   MAIN CONTENT
-   ===================================== */
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 30px 36px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 27px;
-}
-
-.date-text {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.topbar h1 { font-size: 27px; }
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon-button {
-  width: 42px;
-  height: 42px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 18px;
-}
-
-.primary-button {
-  background: var(--purple);
-  color: white;
-  border: none;
-  padding: 12px 19px;
-  border-radius: 10px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-.primary-button:hover {
-  background: var(--purple-dark);
-  transform: translateY(-1px);
-}
-
-.secondary-button {
-  background: var(--background);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 11px 17px;
-  border-radius: 10px;
-  font-weight: bold;
-}
-
-.text-button {
-  border: none;
-  background: none;
-  color: var(--purple);
-  font-size: 13px;
-  font-weight: bold;
-}
-
-
-/* =====================================
-   PAGE VIEWS
-   ===================================== */
-
-.view { display: none; }
-.view.active { display: block; }
-
-.section-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 22px;
-}
-
-.section-intro h2 {
-  font-size: 23px;
-  margin-bottom: 7px;
-}
-
-.section-intro p {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-
-/* =====================================
-   WELCOME CARD
-   ===================================== */
-
-.welcome-card {
-  background: linear-gradient(115deg, #e8ddff, #ffe4dc);
-  border-radius: 20px;
-  padding: 27px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 23px;
-  min-height: 180px;
-}
-
-.welcome-label {
-  font-size: 11px;
-  color: #7658b9;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.welcome-card h2 {
-  font-size: 27px;
-  margin: 10px 0;
-  color: #46356d;
-}
-
-.welcome-card p {
-  font-size: 14px;
-  color: #675b7d;
-  margin-bottom: 18px;
-}
-
-.welcome-art { font-size: 75px; }
-
-.welcome-button {
-  background: white;
-  color: var(--purple-dark);
-  border: none;
-  padding: 10px 15px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-
-/* =====================================
-   STATISTICS CARDS
-   ===================================== */
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 23px;
-}
-
-.stat-card {
-  padding: 19px;
-  border-radius: 16px;
-  min-height: 145px;
-}
-
-.purple-card { background: var(--purple-light); }
-.peach-card  { background: var(--peach); }
-.mint-card   { background: var(--mint); }
-.yellow-card { background: var(--yellow); }
-
-.stat-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  background: rgba(255,255,255,0.65);
-  border-radius: 10px;
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.stat-card p {
-  font-size: 13px;
-  color: var(--stat-text);
-}
-
-.stat-card h2 {
-  font-size: 25px;
-  margin: 5px 0;
-  color: var(--text);
-}
-
-.stat-card small {
-  font-size: 12px;
-  color: var(--stat-small);
-}
-
-
-/* =====================================
-   PANELS
-   ===================================== */
-
-.content-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 19px;
-  margin-bottom: 20px;
-}
-
-.panel {
-  background: var(--surface);
-  padding: 22px;
-  border-radius: 17px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.panel h3 { font-size: 16px; }
-
-.panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.panel-heading p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
-  line-height: 1.5;
-}
-
-
-/* =====================================
-   TASK LIST
-   ===================================== */
-
-.task-list {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  min-width: 0;
-}
-
-.task-item.overdue {
-  border-color: #f0b8b8;
-}
-
-.task-check {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  border: 2px solid #c9bfdf;
-  border-radius: 7px;
-  background: transparent;
-  color: white;
-  font-weight: bold;
-}
-
-.task-check.done {
-  background: var(--purple);
-  border-color: var(--purple);
-}
 
-.task-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.task-main b {
-  font-size: 13px;
-  display: block;
-  overflow-wrap: anywhere;
-}
-
-.task-main small {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
-  line-height: 1.5;
-}
-
-.task-notes {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-style: italic;
-}
-
-.task-item.completed .task-main b {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.overdue-tag {
-  color: #c64a4a;
-  font-weight: bold;
-}
-
-.priority {
-  font-size: 11px;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.priority.High   { background: #ffe1e1; color: #c64a4a; }
-.priority.Medium { background: #fff0d2; color: #8f6215; }
-.priority.Low    { background: #dcf5e8; color: #2f7451; }
-
-.task-actions {
-  display: flex;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
-.task-actions button {
-  border: none;
-  background: var(--background);
-  width: 29px;
-  height: 29px;
-  border-radius: 7px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.task-actions button:hover { color: var(--purple); }
-
-.empty-state {
-  text-align: center;
-  padding: 30px 12px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-
-/* =====================================
-   QUOTE
-   ===================================== */
-
-.quote-card {
-  background: #e0f4ec;
-  border-radius: 15px;
-  padding: 20px;
-}
-
-.quote-card span {
-  color: #3b7a5d;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  font-weight: bold;
-}
-
-.quote-card h3 {
-  color: #3b7059;
-  margin-top: 9px;
-  font-size: 16px;
-}
-
-
-/* =====================================
-   TASK FILTERS
-   ===================================== */
-
-.filter-panel {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 19px;
-}
-
-.filter-panel input,
-.filter-panel select,
-.subject-form input {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 12px;
-  border-radius: 10px;
-  min-width: 0;
-}
-
-.filter-panel input { flex: 1; }
-.filter-panel select { width: 170px; }
-
-
-/* =====================================
-   SUBJECTS
-   ===================================== */
-
-.subject-form {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.subject-form input { flex: 1; }
-
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.subject-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  padding: 20px;
-  border-radius: 15px;
-}
-
-.subject-card h3 {
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-.subject-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px 0;
-}
-
-.subject-card button {
-  border: none;
-  background: var(--pink);
-  color: #b44d78;
-  padding: 8px 11px;
-  border-radius: 8px;
-  font-size: 12px;
-}
-
-
-/* =====================================
-   FOCUS TIMER
-   ===================================== */
-
-.focus-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 20px;
-}
-
-.timer-panel { text-align: center; }
-
-.timer-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.timer-tab {
-  background: var(--background);
-  border: none;
-  padding: 10px 20px;
-  border-radius: 20px;
-  color: var(--muted);
-}
-
-.timer-tab.active {
-  background: var(--purple-light);
-  color: var(--purple-dark);
-  font-weight: bold;
-}
-
-.timer-circle {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: conic-gradient(var(--purple) 0deg, var(--track) 0deg);
-  margin: 28px auto;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.timer-circle::before {
-  content: "";
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  background: var(--surface);
-  border-radius: 50%;
-}
-
-.timer-circle > div {
-  position: relative;
-  z-index: 1;
-}
-
-.timer-circle h1 {
-  font-size: 43px;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-circle p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
-}
-
-.timer-controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-
-.timer-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 19px;
-  line-height: 1.5;
-}
-
-.checklist {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-  margin-top: 25px;
-}
-
-.checklist label {
-  font-size: 14px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.checklist input {
-  accent-color: var(--purple);
-  width: 17px;
-  height: 17px;
-}
-
-
-/* =====================================
-   PROGRESS
-   ===================================== */
-
-.progress-grid {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.progress-panel { text-align: center; }
-.progress-panel h3 { text-align: left; }
-
-.progress-circle {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: conic-gradient(var(--purple) 0%, var(--track) 0);
-  margin: 25px auto;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.progress-circle::before {
-  content: "";
-  position: absolute;
-  width: 155px;
-  height: 155px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-
-.progress-circle > div { position: relative; }
-.progress-circle h2 { font-size: 34px; }
-.progress-circle small { color: var(--muted); }
-
-.breakdown-panel { margin-bottom: 20px; }
-.breakdown-panel h3 { margin-bottom: 20px; }
-
-.breakdown-row {
-  display: grid;
-  grid-template-columns: 130px 1fr 45px;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 17px;
-  font-size: 12px;
-}
-
-.bar-track {
-  height: 9px;
-  background: var(--track);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: var(--purple);
-  border-radius: 20px;
-  transition: width 0.3s;
-}
-
-.backup-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.backup-actions {
-  display: flex;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-
-/* =====================================
-   TASK MODAL
-   ===================================== */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(30, 20, 50, 0.45);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  z-index: 100;
-}
-
-.modal-overlay.open { display: flex; }
+// ==========================================
+// 1. SETTINGS AND VARIABLES
+// ==========================================
 
-.modal {
-  background: var(--surface);
-  color: var(--text);
-  width: 100%;
-  max-width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 20px 70px rgba(0,0,0,0.2);
-}
-
-.modal-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
+const STORAGE_KEY = "studyBloomData_v1";
 
-.modal-heading h2 { font-size: 21px; }
+const DEFAULT_SUBJECTS = [
+  "Mathematics",
+  "Computer Science",
+  "Physics",
+  "English"
+];
 
-.modal-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 6px;
-}
+const PRIORITY_ORDER = { High: 0, Medium: 1, Low: 2 };
+const BASE_TITLE = document.title;
 
-.close-button {
-  border: none;
-  background: var(--background);
-  color: var(--muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  font-size: 22px;
-}
+const $ = (id) => document.getElementById(id);
 
-#taskForm {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
+let data = loadData();
 
-#taskForm label {
-  font-size: 13px;
-  font-weight: bold;
-  margin-top: 5px;
-}
+let timerMode = "focus";
+let timerSeconds = data.settings.focus * 60;
+let timerInitial = data.settings.focus * 60;
+let timerInterval = null;
+let timerRunning = false;
+let timerEndTime = null;
+let toastTimeout;
+let currentDay = today();
 
-#taskForm input,
-#taskForm select,
-#taskForm textarea {
-  width: 100%;
-  border: 1px solid var(--border);
-  background: var(--background);
-  color: var(--text);
-  padding: 11px;
-  border-radius: 9px;
-  outline-color: var(--purple);
-}
 
-#taskForm textarea { resize: vertical; }
+// ==========================================
+// 2. DATE FUNCTIONS
+// ==========================================
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+function today() {
+  return todayFromDate(new Date());
 }
 
-.form-row > div { min-width: 0; }
+function todayFromDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 15px;
+  return `${year}-${month}-${day}`;
 }
-
 
-/* =====================================
-   TOAST
-   ===================================== */
+function dateLabel(date) {
+  const parsed = new Date(date + "T00:00:00");
 
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  background: #302d3d;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-size: 13px;
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.25s;
-  z-index: 200;
-  max-width: calc(100% - 30px);
-  text-align: center;
-}
+  if (Number.isNaN(parsed.getTime())) return "Unknown date";
 
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
+  return parsed.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short"
+  });
 }
-
-
-/* =====================================
-   DARK MODE
-   ===================================== */
-
-body.dark {
-  --background: #191725;
-  --surface: #252234;
-  --text: #f0edf8;
-  --muted: #aaa4bd;
-  --border: #383249;
-  --track: #383249;
-  --purple-light: #39304f;
 
-  --peach: #4a3a3d;
-  --mint: #2c4439;
-  --yellow: #4a4128;
-  --pink: #4d2f3e;
 
-  --stat-text: #d6d0e4;
-  --stat-small: #b3adc4;
+// ==========================================
+// 3. CREATE UNIQUE ID
+// ==========================================
 
-  --shadow: 0 8px 28px rgba(0,0,0,0.15);
-}
-
-body.dark .welcome-card {
-  background: linear-gradient(115deg, #45355f, #583d53);
-}
+function createId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
 
-body.dark .welcome-card h2,
-body.dark .welcome-card p,
-body.dark .welcome-label {
-  color: #f4eaff;
+  return "task-" + Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
-body.dark .mini-quote p { color: #f0dfb9; }
 
-body.dark .quote-card { background: #263e35; }
+// ==========================================
+// 4. LOAD / NORMALIZE DATA
+// ==========================================
 
-body.dark .quote-card h3,
-body.dark .quote-card span {
-  color: #c6ead7;
+function prefersDark() {
+  return Boolean(
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
 }
-
-body.dark .stat-icon { background: rgba(255,255,255,0.12); }
-
-body.dark .subject-card button { color: #f3a9c6; }
-
-body.dark .priority.High   { background: #5a2f33; color: #ffb3b3; }
-body.dark .priority.Medium { background: #55432a; color: #ffd9a0; }
-body.dark .priority.Low    { background: #284637; color: #aee6c8; }
-
-body.dark .task-item.overdue { border-color: #7a4247; }
-body.dark .overdue-tag { color: #ff9c9c; }
-
-
-/* =====================================
-   TABLET SCREEN
-   ===================================== */
-
-@media (max-width: 1000px) {
-
-  .sidebar { width: 205px; }
-
-  .main-content { padding: 25px 22px; }
-
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .content-grid,
-  .focus-layout,
-  .progress-grid {
-    grid-template-columns: 1fr;
+// Validates any saved or imported object. Returns null if unusable.
+function normalizeData(saved) {
+  if (
+    !saved ||
+    !Array.isArray(saved.tasks) ||
+    !Array.isArray(saved.subjects)
+  ) {
+    return null;
   }
 
-  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+  return {
+    ...normalizeExtras(saved),
+    tasks: saved.tasks.map(task => ({
+      id: String(task.id || createId()),
+      title: String(task.title || ""),
+      subject: String(task.subject || ""),
+      date: String(task.date || today()),
 
+      priority: ["Low", "Medium", "High"].includes(task.priority)
+        ? task.priority
+        : "Medium",
+
+      duration: Math.max(5, Math.min(600, Number(task.duration) || 30)),
+
+      notes: String(task.notes || ""),
+      spent: Math.max(0, Number(task.spent) || 0),
+      completed: Boolean(task.completed),
+      completedAt: task.completedAt || null
+    })),
+
+    subjects: [
+      ...new Set(saved.subjects.filter(s => typeof s === "string"))
+    ],
+
+    dark: typeof saved.dark === "boolean" ? saved.dark : prefersDark(),
+
+    lastReminder: typeof saved.lastReminder === "string"
+      ? saved.lastReminder
+      : ""
+  };
 }
 
+function loadData() {
+  try {
+    const saved = normalizeData(
+      JSON.parse(localStorage.getItem(STORAGE_KEY))
+    );
 
-/* =====================================
-   MOBILE SCREEN
-   ===================================== */
+    if (saved) return saved;
 
-@media (max-width: 650px) {
-
-  .app { display: block; }
-
-  .sidebar {
-    width: 100%;
-    padding: 13px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+  } catch (error) {
+    console.warn("Could not load saved data:", error);
   }
 
-  .brand { margin-bottom: 12px; }
+  return {
+    tasks: [],
+    subjects: [...DEFAULT_SUBJECTS],
+    ...normalizeExtras({}),
+    dark: prefersDark(),
+    lastReminder: ""
+  };
+}
 
-  .profile,
-  .mini-quote,
-  .nav-heading {
-    display: none;
+
+// ==========================================
+// 5. SAVE DATA
+// ==========================================
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+
+  } catch (error) {
+    console.error("Could not save data:", error);
+    showToast("Unable to save data in this browser.");
+    return false;
+  }
+}
+
+
+// ==========================================
+// 6. ESCAPE HTML
+// ==========================================
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+
+// ==========================================
+// 7. TOAST MESSAGE
+// ==========================================
+
+function showToast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    $("toast").classList.remove("show");
+  }, 2400);
+}
+
+
+// ==========================================
+// 8. STUDY STREAK (derived from real tasks)
+// ==========================================
+
+// Dates are calculated from tasks that are currently completed, so
+// un-ticking or deleting a task can no longer keep a streak alive.
+function getCompletedDates() {
+  return [
+    ...new Set(
+      data.tasks
+        .filter(task => task.completed && task.completedAt)
+        .map(task => task.completedAt)
+    )
+  ];
+}
+
+function getStreak() {
+  const dates = getCompletedDates().sort().reverse();
+
+  if (!dates.length) return 0;
+
+  let cursor = today();
+
+  // No activity today yet? The streak can still be alive from yesterday.
+  if (dates[0] !== cursor) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    cursor = todayFromDate(yesterday);
   }
 
-  /* keep the theme button reachable on phones */
-  .sidebar-bottom {
-    display: block;
-    margin-top: 6px;
+  let count = 0;
+
+  for (const date of dates) {
+    if (date !== cursor) {
+      if (date > cursor) continue;
+      break;
+    }
+
+    count++;
+
+    const previous = new Date(cursor + "T00:00:00");
+    previous.setDate(previous.getDate() - 1);
+    cursor = todayFromDate(previous);
   }
 
-  .sidebar-bottom .nav-link { padding: 8px 10px; }
+  return count;
+}
 
-  .navigation {
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 6px;
-    padding-bottom: 3px;
+
+// ==========================================
+// 9. UPDATE DASHBOARD STATISTICS
+// ==========================================
+
+function updateStats() {
+  $("studyTime").textContent =
+    `Study time: ${fmtMin(studyMinutes(1))} today · ${fmtMin(studyMinutes(7))} this week`;
+
+  const done = data.tasks.filter(task => task.completed).length;
+  const pending = data.tasks.length - done;
+
+  const todayTasks = data.tasks.filter(task => task.date === today());
+  const todayDone = todayTasks.filter(task => task.completed).length;
+
+  const todayPercent = todayTasks.length
+    ? Math.round(todayDone / todayTasks.length * 100)
+    : 0;
+
+  const overall = data.tasks.length
+    ? Math.round(done / data.tasks.length * 100)
+    : 0;
+
+  const streak = getStreak();
+
+  $("completedCount").textContent = done;
+  $("pendingCount").textContent = pending;
+
+  $("streakCount").textContent = `${streak} ${streak === 1 ? "day" : "days"}`;
+  $("sideStreak").textContent = `${streak} day streak`;
+
+  $("todayPercent").textContent = todayPercent + "%";
+  $("overallPercent").textContent = overall + "%";
+
+  $("overallCircle").style.background =
+    `conic-gradient(var(--purple) ${overall}%, var(--track) ${overall}%)`;
+
+  $("overallSummary").textContent =
+    `${done} of ${data.tasks.length} tasks completed. Keep going!`;
+}
+
+
+// ==========================================
+// 10. TASK HELPERS
+// ==========================================
+
+function isOverdue(task) {
+  return !task.completed && task.date < today();
+}
+
+function compareTasks(a, b) {
+  return (
+    a.date.localeCompare(b.date) ||
+    PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] ||
+    a.title.localeCompare(b.title)
+  );
+}
+
+function taskMarkup(task) {
+  const priority = ["Low", "Medium", "High"].includes(task.priority)
+    ? task.priority
+    : "Medium";
+
+  const overdue = isOverdue(task);
+
+  return `
+    <article class="task-item ${task.completed ? "completed" : ""} ${overdue ? "overdue" : ""}">
+
+      <button
+        class="task-check ${task.completed ? "done" : ""}"
+        data-action="toggle"
+        data-id="${escapeHTML(task.id)}"
+        aria-label="Toggle task completion"
+        aria-pressed="${task.completed}"
+      >
+        ${task.completed ? "✓" : ""}
+      </button>
+
+      <div class="task-main">
+
+        <b>${escapeHTML(task.title)}</b>
+
+        <small>
+          ${escapeHTML(task.subject)}
+          · ${overdue ? '<span class="overdue-tag">Overdue</span> · ' : ""}Due ${dateLabel(task.date)}
+          · ${task.spent ? task.spent + "/" : ""}${Number(task.duration) || 30} min
+        </small>
+
+        ${task.notes
+          ? `<small class="task-notes" title="${escapeHTML(task.notes)}">${escapeHTML(task.notes)}</small>`
+          : ""}
+
+      </div>
+
+      <span class="priority ${priority}">${priority}</span>
+
+      <div class="task-actions">
+
+        <button data-action="edit" data-id="${escapeHTML(task.id)}"
+          aria-label="Edit task">✎</button>
+
+        <button data-action="delete" data-id="${escapeHTML(task.id)}"
+          aria-label="Delete task">×</button>
+
+      </div>
+
+    </article>
+  `;
+}
+
+
+// ==========================================
+// 11. RENDER TASKS
+// ==========================================
+
+function renderTasks() {
+
+  // Today's tasks + anything unfinished from earlier days
+  const todays = data.tasks
+    .filter(task => task.date === today() || isOverdue(task))
+    .sort((a, b) =>
+      Number(a.completed) - Number(b.completed) || compareTasks(a, b)
+    );
+
+  $("todayTasks").innerHTML = todays.length
+    ? todays.slice(0, 5).map(taskMarkup).join("")
+    : `<div class="empty-state">🌱 No tasks planned for today. Add one small goal!</div>`;
+
+
+  const load = dayLoad(today());
+  const limit = data.settings.dailyLimit;
+
+  $("dayNotice").textContent = load > limit
+    ? `⚠ ${fmtMin(load)} planned today is over your ${fmtMin(limit)} limit. Consider moving some tasks.`
+    : load ? `${fmtMin(load)} of study planned today.` : "";
+
+  $("dayNotice").classList.toggle("warn", load > limit);
+  $("rescheduleBtn").hidden = !data.tasks.some(isOverdue);
+
+  // Search and filter
+  const query = $("taskSearch").value.toLowerCase();
+  const status = $("statusFilter").value;
+  const subject = $("subjectFilter").value;
+
+  const filtered = data.tasks
+    .filter(task => {
+
+      const matchesSearch =
+        task.title.toLowerCase().includes(query) ||
+        task.subject.toLowerCase().includes(query);
+
+      const matchesStatus =
+        status === "all" ||
+        (status === "completed") === task.completed;
+
+      const matchesSubject =
+        subject === "all" || task.subject === subject;
+
+      return matchesSearch && matchesStatus && matchesSubject;
+
+    })
+    .sort(compareTasks);
+
+
+  $("allTasks").innerHTML = filtered.length
+    ? filtered.map(taskMarkup).join("")
+    : `<div class="empty-state">No matching tasks yet. Add a task to get started.</div>`;
+
+  updateStats();
+  drawCharts();
+  renderBreakdown();
+}
+
+
+// ==========================================
+// 12. FILL SUBJECT DROPDOWNS
+// ==========================================
+
+function fillSubjectOptions() {
+
+  const options = data.subjects.map(subject => `
+    <option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>
+  `).join("");
+
+  $("taskSubject").innerHTML =
+    options || `<option value="">Add a subject first</option>`;
+
+  const old = $("subjectFilter").value;
+
+  $("subjectFilter").innerHTML =
+    `<option value="all">All subjects</option>${options}`;
+
+  if (data.subjects.includes(old)) {
+    $("subjectFilter").value = old;
+  }
+}
+
+
+// ==========================================
+// 13. RENDER SUBJECTS
+// ==========================================
+
+function renderSubjects() {
+
+  $("subjectGrid").innerHTML = data.subjects.length
+
+    ? data.subjects.map(subject => {
+
+        const tasks = data.tasks.filter(task => task.subject === subject);
+        const done = tasks.filter(task => task.completed).length;
+
+        return `
+          <article class="subject-card">
+            <h3>📚 ${escapeHTML(subject)}</h3>
+            <p>${done} completed · ${tasks.length - done} pending</p>
+            <button class="open-btn" data-subject-open="${escapeHTML(subject)}">Open</button><button data-subject-delete="${escapeHTML(subject)}">Remove</button>
+          </article>
+        `;
+
+      }).join("")
+
+    : `<div class="empty-state">Add your first subject above.</div>`;
+}
+
+
+// ==========================================
+// 14. SUBJECT-WISE PROGRESS
+// ==========================================
+
+function renderBreakdown() {
+
+  $("subjectBreakdown").innerHTML = data.subjects.length
+
+    ? data.subjects.map(subject => {
+
+        const tasks = data.tasks.filter(task => task.subject === subject);
+        const done = tasks.filter(task => task.completed).length;
+
+        const percent = tasks.length
+          ? Math.round(done / tasks.length * 100)
+          : 0;
+
+        return `
+          <div class="breakdown-row">
+            <b>${escapeHTML(subject)}</b>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${percent}%"></div>
+            </div>
+            <span>${done}/${tasks.length}</span>
+          </div>
+        `;
+
+      }).join("")
+
+    : `<div class="empty-state">Add subjects to see a breakdown.</div>`;
+}
+
+
+// ==========================================
+// 15. WEEKLY DATA
+// ==========================================
+
+function getWeekData() {
+
+  const days = [];
+
+  for (let i = 6; i >= 0; i--) {
+
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const key = todayFromDate(date);
+
+    const count = data.tasks.filter(task =>
+      task.completed && task.completedAt === key
+    ).length;
+
+    days.push({
+      date: key,
+      label: date.toLocaleDateString("en-IN", { weekday: "short" }),
+      count
+    });
+
   }
 
-  .nav-link {
-    white-space: nowrap;
-    padding: 10px;
-    font-size: 12px;
-    gap: 5px;
+  return days;
+}
+
+
+// ==========================================
+// 16. DRAW CHARTS
+// ==========================================
+
+function cssVar(name, fallback) {
+  return getComputedStyle(document.body)
+    .getPropertyValue(name).trim() || fallback;
+}
+
+function drawChart(canvasId) {
+
+  const canvas = $(canvasId);
+
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const width = Math.max(260, canvas.clientWidth);
+  const height = 220;
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = "100%";
+  canvas.style.height = height + "px";
+
+  ctx.scale(dpr, dpr);
+
+  const days = getWeekData();
+
+  const maxValue = Math.max(1, ...days.map(day => day.count));
+
+  const left = 30;
+  const right = width - 15;
+  const top = 18;
+  const bottom = height - 35;
+
+  const chartHeight = bottom - top;
+  const chartWidth = right - left;
+
+  const gap = chartWidth / days.length;
+  const barWidth = Math.min(27, gap * 0.55);
+
+
+  // Grid lines
+  ctx.strokeStyle = cssVar("--border", "#eeeaf4");
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++) {
+    const y = top + (chartHeight / 4) * i;
+
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+    ctx.stroke();
   }
 
-  .nav-link span {
-    font-size: 15px;
-    width: auto;
+
+  const mutedColor = cssVar("--muted", "#7a7589");
+  const textColor = cssVar("--text", "#302d3d");
+
+
+  // Bars and labels
+  days.forEach((day, index) => {
+
+    const x = left + gap * index + gap / 2;
+
+    const barHeight = (day.count / maxValue) * (chartHeight - 10);
+    const barH = Math.max(2, barHeight);
+    const y = bottom - barH;
+
+    ctx.fillStyle = "#8065d8";
+
+    const radius = Math.min(6, barWidth / 2);
+
+    ctx.beginPath();
+
+    // roundRect is missing in older browsers (e.g. Safari < 16)
+    if (ctx.roundRect) {
+      ctx.roundRect(x - barWidth / 2, y, barWidth, barH, radius);
+    } else {
+      ctx.rect(x - barWidth / 2, y, barWidth, barH);
+    }
+
+    ctx.fill();
+
+
+    // Day labels
+    ctx.fillStyle = mutedColor;
+    ctx.font = "11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(day.label, x, height - 12);
+
+
+    // Task count
+    if (day.count > 0) {
+      ctx.fillStyle = textColor;
+      ctx.font = "11px Arial";
+      ctx.fillText(day.count, x, Math.max(12, y - 7));
+    }
+
+  });
+
+}
+
+function drawCharts() {
+  drawChart("weeklyChart");
+  drawChart("progressChart");
+}
+
+
+// ==========================================
+// 17. RENDER EVERYTHING
+// ==========================================
+
+function renderAll() {
+
+  // Apply theme before drawing charts
+  document.body.classList.toggle("dark", data.dark);
+
+  $("themeIcon").textContent = data.dark ? "☀" : "☾";
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = data.dark ? "#191725" : "#8065d8";
+
+  fillSubjectOptions();
+
+  // renderTasks already refreshes stats, charts and the breakdown
+  applySettings();
+
+  renderTasks();
+
+  renderSubjects();
+
+  $("guideCard").hidden = data.guideHidden;
+
+  renderExams();
+
+  renderSubjectDetail();
+
+  renderPlanner();
+
+  fillTimerTasks();
+}
+
+
+// ==========================================
+// 18. TASK MODAL
+// ==========================================
+
+function openModal(task = null) {
+
+  $("taskForm").reset();
+
+  $("editTaskId").value = "";
+  $("taskDate").value = today();
+  $("taskPriority").value = "Medium";
+  $("taskDuration").value = 30;
+
+  fillSubjectOptions();
+
+  if (task) {
+
+    $("modalTitle").textContent = "Edit Task";
+
+    $("editTaskId").value = task.id;
+    $("taskTitle").value = task.title;
+    $("taskSubject").value = task.subject;
+    $("taskDate").value = task.date;
+    $("taskPriority").value = task.priority;
+    $("taskDuration").value = task.duration;
+    $("taskNotes").value = task.notes;
+
+  } else {
+
+    $("modalTitle").textContent = "Add New Task";
+
   }
 
-  .main-content { padding: 20px 14px; }
+  $("taskModal").classList.add("open");
 
-  .topbar h1 { font-size: 21px; }
+  $("taskTitle").focus();
+}
 
-  .top-actions { gap: 7px; }
+function closeModal() {
+  $("taskModal").classList.remove("open");
+}
 
-  .primary-button {
-    padding: 10px 12px;
-    font-size: 12px;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && $("taskModal").classList.contains("open")) {
+    closeModal();
+  }
+});
+
+
+// ==========================================
+// 19. ADD OR UPDATE TASK
+// ==========================================
+
+$("taskForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const id = $("editTaskId").value;
+  const title = $("taskTitle").value.trim();
+  const subject = $("taskSubject").value;
+  const date = $("taskDate").value;
+  const priority = $("taskPriority").value;
+  const duration = Number($("taskDuration").value);
+  const notes = $("taskNotes").value.trim();
+
+  if (!title || !subject || !date) {
+    showToast("Please complete all required fields.");
+    return;
   }
 
-  .welcome-card {
-    padding: 20px;
-    min-height: 150px;
+  if (!data.subjects.includes(subject)) {
+    showToast("Please select a valid subject.");
+    return;
   }
 
-  .welcome-card h2 { font-size: 21px; }
-
-  .welcome-card p {
-    max-width: 230px;
-    line-height: 1.5;
+  if (!Number.isInteger(duration) || duration < 5 || duration > 600) {
+    showToast("Duration must be between 5 and 600 minutes.");
+    return;
   }
 
-  .welcome-art { font-size: 42px; }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+  if (!["Low", "Medium", "High"].includes(priority)) {
+    showToast("Please select a valid priority.");
+    return;
   }
 
-  .stat-card {
-    padding: 13px;
-    min-height: 125px;
+  const oldTask = data.tasks.find(task => task.id === id);
+
+  const task = {
+    id: id || createId(),
+    title,
+    subject,
+    date,
+    priority,
+    duration,
+    notes,
+    completed: oldTask ? oldTask.completed : false,
+    completedAt: oldTask ? oldTask.completedAt : null,
+    spent: oldTask ? oldTask.spent : 0
+  };
+
+  if (oldTask) {
+    const index = data.tasks.findIndex(t => t.id === id);
+    data.tasks[index] = task;
+    showToast("Task updated successfully!");
+  } else {
+    data.tasks.push(task);
+    showToast("New task added successfully!");
   }
 
-  .stat-card h2 { font-size: 20px; }
+  saveData();
+  renderAll();
+  closeModal();
 
-  .content-grid { grid-template-columns: 1fr; }
+  const load = dayLoad(date);
 
-  .filter-panel { flex-direction: column; }
-  .filter-panel select { width: 100%; }
-
-  .subject-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  if (load > data.settings.dailyLimit) {
+    showToast(`Heads up: ${fmtMin(load)} planned on ${dateLabel(date)} is over your daily limit.`);
   }
 
-  .subject-form { flex-direction: column; }
+});
 
-  .task-item { flex-wrap: wrap; }
 
-  .task-main { min-width: 55%; }
+// ==========================================
+// 20. TASK ACTIONS
+// ==========================================
 
-  .task-actions { margin-left: auto; }
+function handleTaskAction(event) {
 
-  .section-intro {
-    gap: 10px;
-    align-items: flex-start;
+  const button = event.target.closest("[data-action]");
+
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  const task = data.tasks.find(t => t.id === id);
+
+  if (!task) return;
+
+  if (action === "toggle") {
+
+    task.completed = !task.completed;
+
+    if (task.completed) {
+      task.completedAt = today();
+      showToast("Great work! Task completed 🎉");
+    } else {
+      task.completedAt = null;
+      showToast("Task marked as pending.");
+    }
+
+  } else if (action === "edit") {
+
+    openModal(task);
+    return;
+
+  } else if (action === "delete") {
+
+    if (!confirm("Are you sure you want to delete this task?")) return;
+
+    data.tasks = data.tasks.filter(t => t.id !== id);
+
+    showToast("Task deleted.");
+
   }
 
-  .section-intro h2 { font-size: 19px; }
+  saveData();
+  renderAll();
 
-  .panel { padding: 16px; }
+}
 
-  .breakdown-row {
-    grid-template-columns: 90px 1fr 40px;
-    gap: 8px;
+
+// ==========================================
+// 21. SUBJECT ACTIONS
+// ==========================================
+
+$("subjectForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const subject = $("subjectName").value.trim();
+
+  if (!subject) {
+    showToast("Enter a subject name.");
+    return;
   }
 
-  .backup-panel {
-    flex-direction: column;
-    align-items: stretch;
+  const exists = data.subjects.some(
+    s => s.toLowerCase() === subject.toLowerCase()
+  );
+
+  if (exists) {
+    showToast("This subject already exists.");
+    return;
   }
 
-  .form-row { grid-template-columns: 1fr; }
+  data.subjects.push(subject);
 
-  .modal { padding: 19px; }
+  $("subjectName").value = "";
 
-  .timer-circle {
-    width: 190px;
-    height: 190px;
+  saveData();
+  renderAll();
+
+  showToast("Subject added successfully!");
+
+});
+
+$("subjectGrid").addEventListener("click", function(event) {
+
+  const button = event.target.closest("[data-subject-delete]");
+
+  if (!button) return;
+
+  const subject = button.dataset.subjectDelete;
+
+  if (data.tasks.some(task => task.subject === subject)) {
+    showToast("Delete or reassign its tasks first.");
+    return;
   }
 
-  .timer-circle::before {
-    width: 164px;
-    height: 164px;
+  if (!confirm(`Remove ${subject} from your subjects?`)) return;
+
+  data.subjects = data.subjects.filter(s => s !== subject);
+  delete data.subjectInfo[subject];
+  if (selectedSubject === subject) selectedSubject = "";
+
+  saveData();
+  renderAll();
+
+  showToast("Subject removed.");
+
+});
+
+
+// ==========================================
+// 22. NAVIGATION
+// ==========================================
+
+function showView(viewId) {
+
+  const selected = $(viewId);
+
+  if (!selected) return;
+
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-link[data-view]").forEach(link => {
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+  });
+
+  selected.classList.add("active");
+
+  const activeLink = document.querySelector(`.nav-link[data-view="${viewId}"]`);
+
+  if (activeLink) {
+    activeLink.classList.add("active");
+    activeLink.setAttribute("aria-current", "page");
   }
 
-  .timer-circle h1 { font-size: 36px; }
+  const titles = {
+    dashboard: "Home",
+    tasks: "To-Do List",
+    subjects: "Subjects",
+    focus: "Focus Timer",
+    progress: "My Progress",
+    exams: "Exam Prep",
+    planner: "Weekly Plan",
+    settings: "Settings"
+  };
+
+  $("pageTitle").textContent = titles[viewId] || "StudyBloom";
+
+  if (viewId === "progress" || viewId === "dashboard") {
+    drawCharts();
+  }
+
+}
+
+document.querySelectorAll(".nav-link[data-view]").forEach(link => {
+  link.addEventListener("click", () => showView(link.dataset.view));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => showView(button.dataset.go));
+});
+
+
+// ==========================================
+// 23. THEME TOGGLE
+// ==========================================
+
+$("themeToggle").addEventListener("click", function() {
+
+  data.dark = !data.dark;
+
+  saveData();
+  renderAll();
+
+  showToast(data.dark ? "Dark mode enabled." : "Light mode enabled.");
+
+});
+
+
+// ==========================================
+// 24. SEARCH, FILTER AND MODAL EVENTS
+// ==========================================
+
+$("taskSearch").addEventListener("input", renderTasks);
+$("statusFilter").addEventListener("change", renderTasks);
+$("subjectFilter").addEventListener("change", renderTasks);
+
+$("addTaskBtn").addEventListener("click", () => openModal());
+$("quickAddBtn").addEventListener("click", () => openModal());
+$("closeModal").addEventListener("click", closeModal);
+$("cancelModal").addEventListener("click", closeModal);
+
+$("taskModal").addEventListener("click", function(event) {
+  if (event.target === $("taskModal")) closeModal();
+});
+
+$("allTasks").addEventListener("click", handleTaskAction);
+$("todayTasks").addEventListener("click", handleTaskAction);
+
+
+// ==========================================
+// 25. NOTIFICATIONS AND SOUND
+// ==========================================
+
+function notify(body) {
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification("StudyBloom", { body });
+    } catch (error) {
+      console.warn("Notification failed:", error);
+    }
+  }
+}
+
+function beep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) return;
+
+    const audio = new AudioCtx();
+
+    [0, 0.25, 0.5].forEach(offset => {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+
+      osc.connect(gain);
+      gain.connect(audio.destination);
+
+      osc.start(audio.currentTime + offset);
+      osc.stop(audio.currentTime + offset + 0.15);
+    });
+
+    setTimeout(() => audio.close(), 1200);
+
+  } catch (error) {
+    console.warn("Could not play sound:", error);
+  }
+}
+
+// Once per day: remind about tasks and exams (respecting Settings).
+function checkDeadlineReminders() {
+
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+  if (data.lastReminder === today()) return;
+
+  const parts = [];
+
+  if (data.settings.remindTasks) {
+    const due = data.tasks.filter(task => !task.completed && task.date <= today());
+    const overdue = due.filter(task => task.date < today()).length;
+
+    if (due.length) {
+      parts.push(
+        `${due.length} task${due.length === 1 ? "" : "s"} to finish` +
+        (overdue ? ` (${overdue} overdue)` : " today")
+      );
+    }
+  }
+
+  if (data.settings.remindExams) {
+    const soon = data.exams
+      .filter(exam => daysUntil(exam.date) >= 0 && daysUntil(exam.date) <= 7)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    if (soon.length) {
+      const d = daysUntil(soon[0].date);
+      parts.push(`${soon[0].name} ${d === 0 ? "is today" : `in ${d} day${d === 1 ? "" : "s"}`}`);
+    }
+  }
+
+  if (!parts.length) return;
+
+  notify("Reminder: " + parts.join(" · ") + ".");
+
+  data.lastReminder = today();
+  saveData();
+}
+
+$("notificationBtn").addEventListener("click", async function() {
+
+  if (!("Notification" in window)) {
+    showToast("Notifications are not supported by this browser.");
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    showToast("Reminders are already enabled.");
+    return;
+  }
+
+  if (Notification.permission === "denied") {
+    showToast("Notifications are blocked in browser settings.");
+    return;
+  }
+
+  try {
+
+    const permission = await Notification.requestPermission();
+
+    if (permission === "granted") {
+      showToast("Reminders enabled! You'll hear about due tasks and the timer.");
+      notify("Your study planner is ready!");
+      checkDeadlineReminders();
+    } else {
+      showToast("Notification permission was not granted.");
+    }
+
+  } catch (error) {
+    console.error(error);
+    showToast("Could not enable notifications.");
+  }
+
+});
+
+
+// ==========================================
+// 26. POMODORO TIMER
+// ==========================================
+
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+
+  const text = formatTime(timerSeconds);
+
+  $("timerDisplay").textContent = text;
+
+  const elapsed = timerInitial - timerSeconds;
+
+  const progress = timerInitial > 0 ? elapsed / timerInitial * 100 : 0;
+
+  const angle = progress * 3.6;
+
+  $("timerDisplay").closest(".timer-circle").style.background =
+    `conic-gradient(var(--purple) ${angle}deg, var(--track) ${angle}deg)`;
+
+  // Show the countdown in the browser tab while it is running
+  document.title = timerRunning
+    ? `${text} · ${timerMode === "focus" ? "Focus" : "Break"} | StudyBloom`
+    : BASE_TITLE;
+
+}
+
+function stopTimer() {
+
+  clearInterval(timerInterval);
+
+  timerInterval = null;
+  timerRunning = false;
+  timerEndTime = null;
+
+  $("startTimer").textContent = "Start";
+
+  document.title = BASE_TITLE;
+
+}
+
+function tickTimer() {
+
+  // Based on the real clock, so background tabs cannot slow it down
+  timerSeconds = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+
+  if (timerSeconds > 0) {
+    updateTimerDisplay();
+    return;
+  }
+
+  const finishedMode = timerMode;
+
+  stopTimer();
+  updateTimerDisplay();
+  beep();
+
+  if (finishedMode === "focus") {
+    addStudyTime(data.settings.focus);
+    showToast("Focus session complete! Time for a break 🎉");
+    notify("Focus session finished. Take a 5-minute break!");
+    setTimerMode("break");
+  } else {
+    showToast("Break over! Ready for the next focus session?");
+    notify("Break finished. Ready to focus again?");
+    setTimerMode("focus");
+  }
+
+}
+
+function startTimer() {
+
+  if (timerRunning) return;
+
+  timerRunning = true;
+  timerEndTime = Date.now() + timerSeconds * 1000;
+
+  $("startTimer").textContent = "Pause";
+
+  timerInterval = setInterval(tickTimer, 250);
+
+  updateTimerDisplay();
+
+}
+
+function resetTimer() {
+  stopTimer();
+  timerSeconds = timerInitial;
+  updateTimerDisplay();
+}
+
+function setTimerMode(mode) {
+
+  stopTimer();
+
+  timerMode = mode;
+
+  if (mode === "focus") {
+    timerInitial = data.settings.focus * 60;
+    $("focusMode").classList.add("active");
+    $("breakMode").classList.remove("active");
+    $("timerLabel").textContent = "Time to focus!";
+  } else {
+    timerInitial = data.settings.break * 60;
+    $("breakMode").classList.add("active");
+    $("focusMode").classList.remove("active");
+    $("timerLabel").textContent = "Take a short break!";
+  }
+
+  timerSeconds = timerInitial;
+
+  updateTimerDisplay();
+
+}
+
+$("startTimer").addEventListener("click", function() {
+  if (timerRunning) {
+    stopTimer();
+    updateTimerDisplay();
+  } else {
+    startTimer();
+  }
+});
+
+$("resetTimer").addEventListener("click", resetTimer);
+$("focusMode").addEventListener("click", () => setTimerMode("focus"));
+$("breakMode").addEventListener("click", () => setTimerMode("break"));
+
+
+// ==========================================
+// 27. EXPORT / IMPORT BACKUP
+// ==========================================
+
+$("exportBtn").addEventListener("click", function() {
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `studybloom-backup-${today()}.json`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  showToast("Backup downloaded.");
+
+});
+
+$("importBtn").addEventListener("click", () => $("importFile").click());
+
+$("importFile").addEventListener("change", function() {
+
+  const file = this.files && this.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+
+    try {
+
+      const imported = normalizeData(JSON.parse(reader.result));
+
+      if (!imported) {
+        showToast("That file is not a valid StudyBloom backup.");
+        return;
+      }
+
+      if (!confirm(
+        `Replace your current data with this backup (${imported.tasks.length} tasks)?`
+      )) return;
+
+      data = imported;
+
+      saveData();
+      renderAll();
+
+      showToast("Backup restored successfully!");
+
+    } catch (error) {
+      console.error(error);
+      showToast("Could not read that file.");
+    }
+
+  };
+
+  reader.onerror = () => showToast("Could not read that file.");
+
+  reader.readAsText(file);
+
+  this.value = "";
+
+});
+
+
+// ==========================================
+// 28. QUOTE AND DATE
+// ==========================================
+
+function updateQuote() {
+
+  const quotes = [
+    "Believe in your ability to grow.",
+    "Small progress is still progress.",
+    "Your future is created by what you do today.",
+    "Stay focused and keep learning.",
+    "Every expert was once a beginner.",
+    "Consistency is more important than perfection.",
+    "Dream big, study smart and work hard."
+  ];
+
+  $("motivationQuote").textContent = quotes[new Date().getDate() % quotes.length];
+
+}
+
+function updateCurrentDate() {
+
+  $("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
 
 }
 
 
-/* =====================================
-   EXAMS, SETTINGS AND NOTICES
-   ===================================== */
+// ==========================================
+// 29. MIDNIGHT ROLLOVER AND RESIZE
+// ==========================================
 
-body.text-small { zoom: 0.92; }
-body.text-large { zoom: 1.15; }
+function checkNewDay() {
 
-.subject-form select,
-.subject-form input[type="date"] {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 12px;
-  border-radius: 10px;
-  min-width: 0;
+  if (today() === currentDay) return;
+
+  currentDay = today();
+
+  updateCurrentDate();
+  updateQuote();
+  renderAll();
+  checkDeadlineReminders();
+
 }
 
-.day-notice { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-.day-notice:empty { display: none; }
-.day-notice.warn { color: #c64a4a; font-weight: bold; }
-body.dark .day-notice.warn { color: #ff9c9c; }
-#rescheduleBtn { margin-bottom: 14px; }
+setInterval(checkNewDay, 60 * 1000);
 
-.exam-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) checkNewDay();
+});
+
+let resizeTimeout;
+
+window.addEventListener("resize", function() {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(drawCharts, 150);
+});
+
+
+// ==========================================
+// EXTRA DATA: EXAMS, STUDY TIME, SETTINGS
+// ==========================================
+
+function clampNum(value, min, max, fallback) {
+  const n = Math.round(Number(value));
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 }
 
-.exam-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 15px;
-  padding: 20px;
-  min-width: 0;
+function normalizeExtras(saved) {
+  const s = saved.settings || {};
+
+  return {
+    ...extraLists(saved),
+    exams: (Array.isArray(saved.exams) ? saved.exams : []).map(exam => ({
+      id: String(exam.id || createId()),
+      name: String(exam.name || "Exam"),
+      subject: String(exam.subject || ""),
+      date: String(exam.date || today()),
+      topics: (Array.isArray(exam.topics) ? exam.topics : []).map(topic => ({
+        id: String(topic.id || createId()),
+        text: String(topic.text || ""),
+        done: Boolean(topic.done)
+      }))
+    })),
+
+    sessions: saved.sessions && typeof saved.sessions === "object" && !Array.isArray(saved.sessions)
+      ? Object.fromEntries(
+          Object.entries(saved.sessions)
+            .filter(([, v]) => Number.isFinite(Number(v)))
+            .map(([k, v]) => [k, Number(v)])
+        )
+      : {},
+
+    settings: {
+      textSize: ["small", "medium", "large"].includes(s.textSize) ? s.textSize : "medium",
+      focus: clampNum(s.focus, 1, 180, 25),
+      break: clampNum(s.break, 1, 60, 5),
+      dailyLimit: clampNum(s.dailyLimit, 30, 1440, 240),
+      remindTasks: s.remindTasks !== false,
+      remindExams: s.remindExams !== false
+    }
+  };
 }
 
-.exam-card.soon { border-color: #e9b36a; }
-.exam-card.past { opacity: 0.6; }
-
-.exam-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 14px;
+function fmtMin(m) {
+  if (m < 60) return `${m} min`;
+  return `${Math.floor(m / 60)} h` + (m % 60 ? ` ${m % 60} min` : "");
 }
 
-.exam-head h3 { font-size: 16px; overflow-wrap: anywhere; }
-
-.countdown {
-  background: var(--purple-light);
-  color: var(--purple-dark);
-  font-size: 12px;
-  font-weight: bold;
-  padding: 6px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
+function daysUntil(date) {
+  const a = new Date(date + "T00:00:00");
+  const b = new Date(today() + "T00:00:00");
+  return Math.round((a - b) / 86400000);
 }
 
-body.dark .countdown { color: #d8ccff; }
-
-.exam-topics { margin-top: 12px; gap: 10px; }
-
-.exam-topic-form { display: flex; gap: 8px; margin: 14px 0; }
-
-.exam-topic-form input {
-  flex: 1;
-  min-width: 0;
-  background: var(--background);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 9px;
-  border-radius: 9px;
+function dayLoad(date) {
+  return data.tasks
+    .filter(task => !task.completed && task.date === date)
+    .reduce((sum, task) => sum + task.duration, 0) + planMinutes(date);
 }
 
-.danger-button,
-.danger-link {
-  border: none;
-  background: var(--pink);
-  color: #b44d78;
-  padding: 9px 14px;
-  border-radius: 9px;
-  font-weight: bold;
-  font-size: 13px;
+function studyMinutes(days) {
+  let total = 0;
+
+  for (let i = 0; i < days; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    total += data.sessions[todayFromDate(d)] || 0;
+  }
+
+  return total;
 }
 
-body.dark .danger-button,
-body.dark .danger-link { color: #f3a9c6; }
+function addStudyTime(minutes) {
+  data.sessions[today()] = (data.sessions[today()] || 0) + minutes;
 
-.settings-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 20px;
-}
-
-.settings-panel label {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.settings-panel input[type="number"],
-.settings-panel select {
-  background: var(--background);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 11px;
-  border-radius: 9px;
-}
-
-.settings-panel .check-row {
-  flex-direction: row;
-  align-items: center;
-  font-weight: normal;
-  grid-column: 1 / -1;
-}
-
-.settings-panel .check-row input { accent-color: var(--purple); width: 17px; height: 17px; }
-
-.privacy-panel .danger-button { margin-top: 16px; }
-
-@media (max-width: 1000px) {
-  .exam-list { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 650px) {
-  .settings-panel { grid-template-columns: 1fr; }
+  const linked = data.tasks.find(t => t.id === $("timerTask").value);
+  if (linked) linked.spent = (linked.spent || 0) + minutes;
+  saveData();
+  renderAll();
 }
 
 
-/* =====================================
-   PLANNER, SUBJECT DETAIL, TIMER TASK
-   ===================================== */
+// ==========================================
+// SMART RESCHEDULING
+// ==========================================
 
-.week-nav { display: flex; gap: 8px; }
+function rescheduleOverdue() {
 
-.plan-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
+  const late = data.tasks
+    .filter(isOverdue)
+    .sort((a, b) =>
+      PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] ||
+      a.date.localeCompare(b.date)
+    );
+
+  if (!late.length) return;
+
+  late.forEach(task => {
+    for (let i = 0; i < 60; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const key = todayFromDate(d);
+      const load = dayLoad(key);
+
+      if (load === 0 || load + task.duration <= data.settings.dailyLimit || i === 59) {
+        task.date = key;
+        break;
+      }
+    }
+  });
+
+  saveData();
+  renderAll();
+
+  showToast(`Moved ${late.length} task${late.length === 1 ? "" : "s"} to days with free time.`);
 }
 
-.plan-form input,
-.plan-form select,
-.mini-form input,
-.mini-form textarea,
-.field textarea,
-.timer-task select {
-  background: var(--background);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 10px;
-  border-radius: 9px;
-  min-width: 0;
+$("rescheduleBtn").addEventListener("click", rescheduleOverdue);
+
+
+// ==========================================
+// EXAM PREP
+// ==========================================
+
+function examMarkup(exam) {
+
+  const d = daysUntil(exam.date);
+  const label = d > 0 ? `${d} day${d === 1 ? "" : "s"} left` : d === 0 ? "Today!" : "Finished";
+
+  const total = exam.topics.length;
+  const done = exam.topics.filter(topic => topic.done).length;
+  const left = total - done;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const id = escapeHTML(exam.id);
+
+  let plan = "";
+
+  if (!total) plan = "Add topics to build a revision plan.";
+  else if (d > 0 && left) plan = `Revision plan: about ${Math.ceil(left / d)} topic${Math.ceil(left / d) === 1 ? "" : "s"} per day.`;
+  else if (d > 0) plan = "All topics revised 🎉";
+
+  return `
+    <article class="exam-card ${d >= 0 && d <= 7 ? "soon" : ""} ${d < 0 ? "past" : ""}">
+
+      <div class="exam-head">
+        <div>
+          <h3>${escapeHTML(exam.name)}</h3>
+          <p class="muted">${escapeHTML(exam.subject)} · ${dateLabel(exam.date)}</p>
+        </div>
+        <span class="countdown">${label}</span>
+      </div>
+
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <p class="muted">${done}/${total} topics revised. ${plan}</p>
+
+      <div class="checklist exam-topics">
+        ${exam.topics.map(topic => `
+          <label>
+            <input type="checkbox" data-topic="${escapeHTML(topic.id)}" data-exam="${id}" ${topic.done ? "checked" : ""}>
+            ${escapeHTML(topic.text)}
+          </label>`).join("")}
+      </div>
+
+      <form class="exam-topic-form" data-exam="${id}">
+        <input type="text" maxlength="80" placeholder="Add a topic" aria-label="Add a topic" required>
+        <button class="secondary-button" type="submit">Add</button>
+      </form>
+
+      <button class="danger-link" data-exam-delete="${id}">Delete exam</button>
+
+    </article>
+  `;
 }
 
-.plan-form #planTitle { flex: 2 1 200px; }
-.plan-form select, .plan-form input[type="date"], .plan-form input[type="time"] { flex: 1 1 130px; }
-.plan-form #planMinutes { flex: 0 1 90px; }
+function renderExams() {
 
-.week-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 10px;
+  const current = $("examSubject").value;
+
+  $("examSubject").innerHTML = data.subjects.map(subject =>
+    `<option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>`
+  ).join("") || `<option value="">No subject</option>`;
+
+  if (data.subjects.includes(current)) $("examSubject").value = current;
+
+  const exams = [...data.exams].sort((a, b) => a.date.localeCompare(b.date));
+
+  $("examList").innerHTML = exams.length
+    ? exams.map(examMarkup).join("")
+    : `<div class="empty-state">No exams yet. Add one above to start a countdown.</div>`;
 }
 
-.day-col {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px;
-  min-height: 160px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+$("examForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = $("examName").value.trim();
+  const subject = $("examSubject").value;
+  const date = $("examDate").value;
+
+  if (!name || !date) {
+    showToast("Enter an exam name and date.");
+    return;
+  }
+
+  data.exams.push({ id: createId(), name, subject, date, topics: [] });
+
+  $("examName").value = "";
+
+  saveData();
+  renderAll();
+
+  showToast("Exam added!");
+});
+
+$("examList").addEventListener("change", function(event) {
+
+  const box = event.target.closest("[data-topic]");
+
+  if (!box) return;
+
+  const exam = data.exams.find(e => e.id === box.dataset.exam);
+  const topic = exam && exam.topics.find(t => t.id === box.dataset.topic);
+
+  if (!topic) return;
+
+  topic.done = box.checked;
+
+  saveData();
+  renderAll();
+});
+
+$("examList").addEventListener("submit", function(event) {
+
+  const form = event.target.closest(".exam-topic-form");
+
+  if (!form) return;
+
+  event.preventDefault();
+
+  const text = form.querySelector("input").value.trim();
+  const exam = data.exams.find(e => e.id === form.dataset.exam);
+
+  if (!text || !exam) return;
+
+  exam.topics.push({ id: createId(), text, done: false });
+
+  saveData();
+  renderAll();
+});
+
+$("examList").addEventListener("click", function(event) {
+
+  const button = event.target.closest("[data-exam-delete]");
+
+  if (!button) return;
+
+  if (!confirm("Delete this exam and its topics?")) return;
+
+  data.exams = data.exams.filter(e => e.id !== button.dataset.examDelete);
+
+  saveData();
+  renderAll();
+});
+
+
+// ==========================================
+// SETTINGS AND PRIVACY
+// ==========================================
+
+function applySettings() {
+
+  const s = data.settings;
+
+  document.body.classList.toggle("text-small", s.textSize === "small");
+  document.body.classList.toggle("text-large", s.textSize === "large");
+
+  $("textSize").value = s.textSize;
+  $("focusMinutes").value = s.focus;
+  $("breakMinutes").value = s.break;
+  $("dailyLimit").value = s.dailyLimit;
+  $("remindTasks").checked = s.remindTasks;
+  $("remindExams").checked = s.remindExams;
 }
 
-.day-col.today { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(128,101,216,0.2); }
+["textSize", "focusMinutes", "breakMinutes", "dailyLimit", "remindTasks", "remindExams"]
+  .forEach(id => $(id).addEventListener("change", () => {
 
-.day-col h4 { font-size: 13px; display: flex; justify-content: space-between; }
-.day-col h4 span { color: var(--muted); }
+    const s = data.settings;
 
-.plan-item {
-  position: relative;
-  background: var(--purple-light);
-  border-radius: 9px;
-  padding: 8px 24px 8px 8px;
-  font-size: 12px;
-  overflow-wrap: anywhere;
+    s.textSize = $("textSize").value;
+    s.focus = clampNum($("focusMinutes").value, 1, 180, s.focus);
+    s.break = clampNum($("breakMinutes").value, 1, 60, s.break);
+    s.dailyLimit = clampNum($("dailyLimit").value, 30, 1440, s.dailyLimit);
+    s.remindTasks = $("remindTasks").checked;
+    s.remindExams = $("remindExams").checked;
+
+    saveData();
+
+    if (!timerRunning) setTimerMode(timerMode);
+
+    renderAll();
+
+    showToast("Settings saved.");
+  }));
+
+$("hideGuide").addEventListener("click", () => {
+  data.guideHidden = true;
+  saveData();
+  renderAll();
+});
+
+$("showGuide").addEventListener("click", () => {
+  data.guideHidden = false;
+  saveData();
+  renderAll();
+  showView("dashboard");
+});
+
+$("deleteAllBtn").addEventListener("click", function() {
+
+  if (!confirm("Delete ALL your StudyBloom data from this browser? This cannot be undone. Export a backup first if you are unsure.")) return;
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.warn(error);
+  }
+
+  data = loadData();
+
+  stopTimer();
+  setTimerMode("focus");
+  renderAll();
+
+  showToast("All data deleted.");
+});
+
+
+// ==========================================
+// SAFE DATA HELPERS
+// ==========================================
+
+function cleanList(list, fn) {
+  return Array.isArray(list) ? list.filter(x => x && typeof x === "object").map(fn) : [];
 }
 
-.plan-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
-
-.plan-item button {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  border: none;
-  background: none;
-  color: var(--muted);
-  font-size: 15px;
+function safeUrl(value) {
+  try {
+    const url = new URL(String(value));
+    return /^https?:$/.test(url.protocol) ? url.href : "";
+  } catch (error) {
+    return "";
+  }
 }
 
-.plan-task {
-  font-size: 12px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  border: 1px dashed var(--border);
-  overflow-wrap: anywhere;
-}
+function extraLists(saved) {
 
-.day-load { margin-top: auto; font-size: 11px; color: var(--muted); }
-.day-load.warn { color: #c64a4a; font-weight: bold; }
-body.dark .day-load.warn { color: #ff9c9c; }
+  const info = saved.subjectInfo && typeof saved.subjectInfo === "object" ? saved.subjectInfo : {};
 
-.subject-card .open-btn { background: var(--purple-light); color: var(--purple-dark); margin-right: 6px; }
-body.dark .subject-card .open-btn { color: #d8ccff; }
+  return {
+    guideHidden: saved.guideHidden === true,
+    subjectInfo: Object.fromEntries(
+      Object.entries(info)
+        .filter(([, v]) => v && typeof v === "object")
+        .map(([name, v]) => [name, {
+          goal: String(v.goal || ""),
+          topics: cleanList(v.topics, t => ({ id: String(t.id || createId()), text: String(t.text || ""), done: Boolean(t.done) })),
+          notes: cleanList(v.notes, n => ({ id: String(n.id || createId()), text: String(n.text || ""), date: String(n.date || today()) })),
+          links: cleanList(v.links, l => ({ id: String(l.id || createId()), title: String(l.title || ""), url: safeUrl(l.url) })).filter(l => l.url),
+          cards: cleanList(v.cards, c => ({ id: String(c.id || createId()), q: String(c.q || ""), a: String(c.a || "") }))
+        }])
+    ),
 
-.detail-panel { margin-top: 20px; }
-.detail-panel h4 { margin: 22px 0 8px; font-size: 14px; }
-.field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: bold; }
-.field textarea { resize: vertical; font-weight: normal; }
-
-.item-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.item-row a { color: var(--purple); font-weight: bold; }
-.item-row small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
-
-.item-row .x {
-  border: none;
-  background: var(--background);
-  color: var(--muted);
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  flex-shrink: 0;
-}
-
-details.card-item { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-details.card-item summary { cursor: pointer; font-weight: bold; }
-details.card-item p { margin: 8px 0; color: var(--muted); }
-
-.mini-form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.mini-form input, .mini-form textarea { flex: 1 1 160px; }
-
-.timer-task {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 320px;
-  margin: 18px auto 0;
-  font-size: 12px;
-  color: var(--muted);
-  text-align: left;
-}
-
-@media (max-width: 1000px) {
-  .week-grid { grid-template-columns: 1fr; }
-  .day-col { min-height: 0; }
+    plan: cleanList(saved.plan, p => ({
+      id: String(p.id || createId()),
+      title: String(p.title || "Study session"),
+      subject: String(p.subject || ""),
+      date: String(p.date || today()),
+      time: /^\d{2}:\d{2}$/.test(p.time) ? p.time : "09:00",
+      minutes: clampNum(p.minutes, 5, 600, 60),
+      repeat: ["once", "weekly", "weekdays"].includes(p.repeat) ? p.repeat : "once"
+    }))
+  };
 }
 
 
-/* ---- Beginner guide and help text ---- */
-.guide-card {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  background: var(--yellow);
-  border-radius: 16px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
+// ==========================================
+// SUBJECT DETAIL: GOALS, TOPICS, NOTES, LINKS, FLASHCARDS
+// ==========================================
+
+let selectedSubject = "";
+
+function getInfo(subject) {
+  if (!data.subjectInfo[subject]) {
+    data.subjectInfo[subject] = { goal: "", topics: [], notes: [], links: [], cards: [] };
+  }
+  return data.subjectInfo[subject];
 }
-.guide-card[hidden] { display: none; }
-.guide-card h3 { font-size: 16px; margin-bottom: 8px; color: #4d4023; }
-.guide-card ol { padding-left: 20px; font-size: 14px; line-height: 1.8; color: #4d4023; }
-body.dark .guide-card h3, body.dark .guide-card ol { color: #f0dfb9; }
-.help-text { font-size: 13px; color: var(--muted); margin-top: 4px; }
-@media (max-width: 650px) { .guide-card { flex-direction: column; } }
+
+function renderSubjectDetail() {
+
+  const box = $("subjectDetail");
+
+  if (!selectedSubject || !data.subjects.includes(selectedSubject)) {
+    box.innerHTML = "";
+    return;
+  }
+
+  const info = getInfo(selectedSubject);
+
+  const row = (kind, id, inner) => `
+    <div class="item-row"><div>${inner}</div>
+    <button class="x" data-del="${kind}:${escapeHTML(id)}" aria-label="Delete">×</button></div>`;
+
+  const done = info.topics.filter(t => t.done).length;
+
+  box.innerHTML = `
+    <div class="panel detail-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h3>📚 ${escapeHTML(selectedSubject)}</h3>
+          <p>Goal, topics, notes, links and flashcards</p>
+        </div>
+        <button class="text-button" data-detail-close>Close ✕</button>
+      </div>
+
+      <label class="field">Learning goal
+        <textarea id="goalInput" rows="2" maxlength="300" placeholder="e.g. Score 85% in the final exam">${escapeHTML(info.goal)}</textarea>
+      </label>
+
+      <h4>Topics (${done}/${info.topics.length} done)</h4>
+      ${info.topics.map(t => `
+        <div class="item-row"><label><input type="checkbox" data-topic-toggle="${escapeHTML(t.id)}" ${t.done ? "checked" : ""}> ${escapeHTML(t.text)}</label>
+        <button class="x" data-del="topics:${escapeHTML(t.id)}" aria-label="Delete">×</button></div>`).join("")}
+      <form class="mini-form" data-form="topic">
+        <input type="text" maxlength="80" placeholder="Add a topic" aria-label="Topic" required>
+        <button class="secondary-button" type="submit">Add</button>
+      </form>
+
+      <h4>Notes</h4>
+      ${info.notes.map(n => row("notes", n.id, `${escapeHTML(n.text)}<small>${dateLabel(n.date)}</small>`)).join("")}
+      <form class="mini-form" data-form="note">
+        <textarea rows="2" maxlength="1000" placeholder="Write a note" aria-label="Note" required></textarea>
+        <button class="secondary-button" type="submit">Add note</button>
+      </form>
+
+      <h4>Links and resources</h4>
+      ${info.links.map(l => row("links", l.id, `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.title)}</a>`)).join("")}
+      <form class="mini-form" data-form="link">
+        <input type="text" maxlength="80" placeholder="Title" aria-label="Link title" required>
+        <input type="text" maxlength="500" placeholder="https://..." aria-label="Link address" required>
+        <button class="secondary-button" type="submit">Add link</button>
+      </form>
+
+      <h4>Flashcards (${info.cards.length})</h4>
+      ${info.cards.map(c => `
+        <details class="card-item"><summary>${escapeHTML(c.q)}</summary><p>${escapeHTML(c.a)}</p>
+        <button class="x item-row-x" data-del="cards:${escapeHTML(c.id)}" aria-label="Delete card">×</button></details>`).join("")}
+      <form class="mini-form" data-form="card">
+        <input type="text" maxlength="150" placeholder="Question" aria-label="Question" required>
+        <input type="text" maxlength="300" placeholder="Answer" aria-label="Answer" required>
+        <button class="secondary-button" type="submit">Add card</button>
+      </form>
+
+    </div>`;
+}
+
+$("subjectGrid").addEventListener("click", function(event) {
+
+  const button = event.target.closest("[data-subject-open]");
+
+  if (!button) return;
+
+  selectedSubject = button.dataset.subjectOpen;
+
+  renderSubjectDetail();
+
+  $("subjectDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("subjectDetail").addEventListener("submit", function(event) {
+
+  const form = event.target.closest("[data-form]");
+
+  if (!form) return;
+
+  event.preventDefault();
+
+  const values = [...form.querySelectorAll("input, textarea")].map(el => el.value.trim());
+
+  if (values.some(v => !v)) return;
+
+  const info = getInfo(selectedSubject);
+  const id = createId();
+  const kind = form.dataset.form;
+
+  if (kind === "topic") info.topics.push({ id, text: values[0], done: false });
+  else if (kind === "note") info.notes.push({ id, text: values[0], date: today() });
+  else if (kind === "card") info.cards.push({ id, q: values[0], a: values[1] });
+  else if (kind === "link") {
+    const url = safeUrl(/^https?:\/\//i.test(values[1]) ? values[1] : "https://" + values[1]);
+
+    if (!url) {
+      showToast("Enter a valid web address.");
+      return;
+    }
+
+    info.links.push({ id, title: values[0], url });
+  }
+
+  saveData();
+  renderSubjectDetail();
+});
+
+$("subjectDetail").addEventListener("change", function(event) {
+
+  const info = getInfo(selectedSubject);
+
+  if (event.target.id === "goalInput") {
+    info.goal = event.target.value.trim();
+    saveData();
+    showToast("Goal saved.");
+    return;
+  }
+
+  const box = event.target.closest("[data-topic-toggle]");
+
+  if (!box) return;
+
+  const topic = info.topics.find(t => t.id === box.dataset.topicToggle);
+
+  if (topic) {
+    topic.done = box.checked;
+    saveData();
+    renderSubjectDetail();
+  }
+});
+
+$("subjectDetail").addEventListener("click", function(event) {
+
+  if (event.target.closest("[data-detail-close]")) {
+    selectedSubject = "";
+    renderSubjectDetail();
+    return;
+  }
+
+  const del = event.target.closest("[data-del]");
+
+  if (!del) return;
+
+  const [kind, id] = del.dataset.del.split(":");
+  const info = getInfo(selectedSubject);
+
+  if (!Array.isArray(info[kind])) return;
+
+  info[kind] = info[kind].filter(item => item.id !== id);
+
+  saveData();
+  renderSubjectDetail();
+});
+
+
+// ==========================================
+// WEEKLY PLANNER
+// ==========================================
+
+let weekOffset = 0;
+
+function weekStart(offset) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + offset * 7);
+  return d;
+}
+
+function occursOn(p, key) {
+
+  if (key < p.date) return false;
+  if (p.repeat === "once") return key === p.date;
+
+  const weekday = new Date(key + "T00:00:00").getDay();
+
+  if (p.repeat === "weekly") return weekday === new Date(p.date + "T00:00:00").getDay();
+
+  return weekday >= 1 && weekday <= 5;
+}
+
+function sessionsOn(key) {
+  return data.plan.filter(p => occursOn(p, key)).sort((a, b) => a.time.localeCompare(b.time));
+}
+
+function planMinutes(key) {
+  return sessionsOn(key).reduce((sum, p) => sum + p.minutes, 0);
+}
+
+function renderPlanner() {
+
+  const start = weekStart(weekOffset);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 6);
+
+  $("weekLabel").textContent = `${dateLabel(todayFromDate(start))} – ${dateLabel(todayFromDate(end))}`;
+
+  const current = $("planSubject").value;
+
+  $("planSubject").innerHTML = data.subjects.map(s =>
+    `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`
+  ).join("") || `<option value="">No subject</option>`;
+
+  if (data.subjects.includes(current)) $("planSubject").value = current;
+
+  if (!$("planDate").value) $("planDate").value = today();
+
+  let html = "";
+
+  for (let i = 0; i < 7; i++) {
+
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+
+    const key = todayFromDate(d);
+    const load = dayLoad(key);
+
+    const sessions = sessionsOn(key).map(p => `
+      <div class="plan-item">
+        <b>${p.time}</b> ${escapeHTML(p.title)}
+        <small>${escapeHTML(p.subject)} · ${fmtMin(p.minutes)}${p.repeat !== "once" ? " · repeats" : ""}</small>
+        <button data-plan-del="${escapeHTML(p.id)}" aria-label="Delete session">×</button>
+      </div>`).join("");
+
+    const tasks = data.tasks
+      .filter(t => !t.completed && t.date === key)
+      .map(t => `<div class="plan-task">✓ ${escapeHTML(t.title)}</div>`).join("");
+
+    html += `
+      <div class="day-col ${key === today() ? "today" : ""}">
+        <h4>${d.toLocaleDateString("en-IN", { weekday: "short" })} <span>${d.getDate()}</span></h4>
+        ${sessions}${tasks}
+        ${!sessions && !tasks ? '<p class="muted">Free day</p>' : ""}
+        <small class="day-load ${load > data.settings.dailyLimit ? "warn" : ""}">${load ? fmtMin(load) + " planned" : ""}</small>
+      </div>`;
+  }
+
+  $("weekGrid").innerHTML = html;
+}
+
+$("prevWeek").addEventListener("click", () => { weekOffset--; renderPlanner(); });
+$("nextWeek").addEventListener("click", () => { weekOffset++; renderPlanner(); });
+$("thisWeek").addEventListener("click", () => { weekOffset = 0; renderPlanner(); });
+
+$("planForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const title = $("planTitle").value.trim();
+  const minutes = Number($("planMinutes").value);
+
+  if (!title || !$("planDate").value || !$("planTime").value) {
+    showToast("Please fill in the session details.");
+    return;
+  }
+
+  if (!Number.isInteger(minutes) || minutes < 5 || minutes > 600) {
+    showToast("Minutes must be between 5 and 600.");
+    return;
+  }
+
+  data.plan.push({
+    id: createId(),
+    title,
+    subject: $("planSubject").value,
+    date: $("planDate").value,
+    time: $("planTime").value,
+    minutes,
+    repeat: $("planRepeat").value
+  });
+
+  $("planTitle").value = "";
+
+  saveData();
+  renderAll();
+
+  showToast("Session added to your planner.");
+});
+
+$("weekGrid").addEventListener("click", function(event) {
+
+  const button = event.target.closest("[data-plan-del]");
+
+  if (!button) return;
+
+  if (!confirm("Delete this session (and all of its repeats)?")) return;
+
+  data.plan = data.plan.filter(p => p.id !== button.dataset.planDel);
+
+  saveData();
+  renderAll();
+});
+
+// Alert when a planned session starts (while the page is open)
+const alertedSessions = new Set();
+
+function checkSessionAlerts() {
+
+  const now = new Date();
+  const key = todayFromDate(now);
+  const hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+  sessionsOn(key).filter(p => p.time === hm).forEach(p => {
+
+    if (alertedSessions.has(p.id + key)) return;
+
+    alertedSessions.add(p.id + key);
+
+    showToast(`Study session now: ${p.title}`);
+    notify(`Time to study: ${p.title} (${fmtMin(p.minutes)})`);
+  });
+}
+
+setInterval(checkSessionAlerts, 20000);
+
+
+// ==========================================
+// TIMER: LINK A SESSION TO A TASK
+// ==========================================
+
+function fillTimerTasks() {
+
+  const current = $("timerTask").value;
+
+  $("timerTask").innerHTML =
+    `<option value="">No specific task</option>` +
+    data.tasks
+      .filter(t => !t.completed)
+      .sort(compareTasks)
+      .map(t => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.title)}</option>`)
+      .join("");
+
+  if (data.tasks.some(t => t.id === current && !t.completed)) $("timerTask").value = current;
+}
+
+
+// ==========================================
+// 30. INITIALIZE APPLICATION
+// ==========================================
+
+function init() {
+
+  updateCurrentDate();
+  updateQuote();
+  renderAll();
+  updateTimerDisplay();
+  showView("dashboard");
+  checkDeadlineReminders();
+
+}
+
+init();
